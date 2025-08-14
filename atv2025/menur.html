@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Menu Responsivo</title>
+<style>
+  :root{
+    --azul-escuro: #ec43c2;
+    --azul-claro:  #f2c0ff;
+    --vermelho:    #e07fb4;
+    --preto:       #000000;
+    --branco:      #ffffff;
+  }
+
+  /* Fundo azul claro da página */
+  body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--azul-claro);
+    color: var(--preto);
+  }
+
+  /* Largura do “quadro” central */
+  .container{
+    max-width: 920px;
+    margin: 24px auto;
+    padding: 0 12px;
+  }
+
+  /* Cabeçalho e rodapé (fundo azul escuro, borda vermelha, texto branco) */
+  .faixa{
+    background: var(--azul-escuro);
+    border: 3px solid var(--vermelho);
+    color: var(--branco);
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 16px 10px;
+  }
+
+  /* Área do miolo com duas colunas */
+  .miolo{
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  /* Menu lateral à esquerda (caixa azul escuro com borda vermelha) */
+  .menu-lateral{
+    background: var(--azul-escuro);
+    border: 3px solid var(--vermelho);
+    color: var(--branco);
+    width: 300px;              /* largura fixa parecida com a imagem */
+    padding: 16px 12px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* Conteúdo principal (caixa branca com borda preta) */
+  .conteudo{
+    flex: 1;
+    background: var(--branco);
+    border: 3px solid var(--preto);
+    padding: 16px 14px;
+  }
+
+  .conteudo h2{
+    margin: 0 0 12px 0;
+  }
+
+  /* ————— Responsividade ————— */
+  @media (max-width: 600px){
+    /* Empilha tudo como na 2ª imagem: cabeçalho, menu (faixa), conteúdo, rodapé */
+    .miolo{
+      flex-direction: column;
+      gap: 12px;
+    }
+    .menu-lateral{
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="faixa">Já garantiu seu look?</header>
+
+    <section class="miolo">
+      <aside class="menu-lateral">O que temos?</aside>
+
+      <main class="conteudo">
+        <h2>Promoções</h2>
+        <p><strong>Cores:</strong></p>
+        <ul>
+          <li>Todas as peças com 50% de desconto</li>
+          
+        </ul>
+      </main>
+    </section>
+
+    <footer class="faixa">Aproveite e garanta sua peça!!!</footer>
+  </div>
+</body>
+</html>
